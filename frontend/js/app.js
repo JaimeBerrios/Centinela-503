@@ -224,6 +224,7 @@
     try {
       await CentinelaAPI.clearHardwareAlert();
       showToast('Alarma física silenciada exitosamente.');
+      await sync();
     } catch (error) {
       showToast(error.message || 'Error al silenciar alarma.', true);
     } finally {
@@ -310,6 +311,6 @@
   updateClock();
   window.setInterval(updateClock, 1000);
   sync();
-  window.setInterval(sync, 12000);
+  window.setInterval(sync, 2500);
 })();
 

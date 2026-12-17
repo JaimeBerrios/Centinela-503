@@ -147,3 +147,16 @@ Puedes probar la API directamente desde la documentación interactiva (Swagger) 
 - **`GET/POST /decisions`**, **`GET/PATCH /policies`**, **`GET /audit`**, **`GET /users/`**: decisiones, políticas, auditoría y cuentas según rol.
 
 Las rutas completas y sus permisos están descritos en [`docs/api.md`](docs/api.md). Los endpoints requieren token local salvo estado, configuración inicial y login.
+
+## Pruebas de regresión
+
+Desde `backend`, con el entorno virtual activado:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+La suite usa SQLite temporal y simula el hardware; no modifica los datos del piloto.
+Comprueba las rutas ASGI, autenticación, silenciado, recepción serial, validación de
+prioridades, despacho concurrente y cierre de asignaciones. El apagado físico del
+buzzer requiere una comprobación adicional con el ESP32 conectado.
